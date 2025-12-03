@@ -1,50 +1,54 @@
-import axios from "axios";
 import { useState } from "react";
-import './App.css'
-import ai from './assets/ai.png'
+import Content from "./Content";
+import Response from "./Reponse";
+import axios from "axios";
+import ai from './assets/ai.png';
+import './App.css'; // Import the CSS
 
-const App=()=>{
+const App = () => {
+  const [show, setShow] = useState(false);
+  const [id, setId] = useState(0);
+  const [resource, setsrc] = useState([{
+    quiz: '',
+    response: ''
+  }]);
 
-  const[show,setIsshow]=useState(false);
-  const[message,setPrompt]=useState('');
-  const [res,setRes]=useState('');
-
-  const submit=async()=>{
-    try{
-      const api=await axios.post(`http://localhost:8080/ollama/api/${message}`);
-      const response=await api.data;
-      setRes(response);
-      console.log(response);
-      setIsshow(true);
-    }catch(err){
-      console.log(err);
-    }
+  const apicall = async (message) => {
+    const api = await axios.post(`http://localhost:8080/ollama/api/${message}`);
+    const res = api.data;
+    setShow(true);
+    setsrc(prev => [...prev, { quiz: message, response: res }]);
+    setId(prev => prev + 1);
+    console.log(res);
+    console.log("ID  =>>>", id);
   }
 
-  return(
-    <>
-<div id="imageBox">
-  <img src={ai} alt="AI Visual" />
-</div>
-    <div id="maindiv">
-<center><h2><b>Clone Ai</b></h2></center>
+  let mapping = resource.map((e, index) => (
+    <Response key={index} unique={index} output={e.response} quiz={e.quiz} />
+  ));
 
-    <div id="txtarea">
-      <h3>What do you want??</h3>
-      <textarea type="text" placeholder="type here..." onChange={(e)=>setPrompt(e.target.value)} /> 
-      <span><button onClick={submit}>send</button></span>
-
-
+  return (
+    <div className="app-wrapper">
+      {/* Blurry Background Image */}
+      <div className="background-blur" style={{ backgroundImage: `url(${ai})` }}></div>
+      
+      <div className="app-container">
+        <Content mthd={apicall} />
+        <div className="content-area">
+          {!show && (
+            <div id="default" className="default-message">
+              What can I help you with?
+            </div>
+          )}
+          {show && (
+            <div className="responses-container">
+              {mapping}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
-
-   { show&& <div id="response">
-      <h5>
-      {res}
-      </h5>
-    </div>
-}    
-</div>
-    </>
-  );
+  )
 }
+
 export default App;
