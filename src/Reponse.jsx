@@ -15,8 +15,9 @@ const Response=({unique, output="Default",quiz="not defined"})=>{
         
         <div key={unique} className={`response-container ${fade ? 'fade-in' : ''}`}>
               <center>
-                <h6>{quiz}</h6>
-            <h1>{output}</h1>
+                
+                <h3>{quiz}</h3>
+            <h4>{output}</h4>
         </center>
         </div>
       

@@ -1,32 +1,61 @@
 .response-container {
-    max-width: 600px;
-    margin: 20px auto;
-    background-color: #ffffff;
+    width: 100vw;
+    /* margin: 20px auto; */
+    background-color: #605f5f1f;
     border-radius: 8px;
     box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-    padding: 20px;
+    /* padding: 20px; */
     animation: fadeIn 0.8s ease forwards;
+    margin-bottom: 20px;
     min-height: 100px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-width: 100px;
+    display: inline-flex;
+    
+    /* justify-content: center; */
+     -ms-overflow-style: none;
+ 
 }
 
-h6 {
+.response-container center {
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+}
+
+.response-container h3 {
+  margin: 0 5px 8px 10px;  /* Close to left margin */
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(199, 225, 225, 0.518);
+}
+
+.response-container h4 {
+  margin: 0 10px 0 40px;  /* Farther from left margin, close vertically to h3 */
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: aliceblue;
+}
+
+
+/* h3 {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: 500;
-    font-size: 1.1rem;
-    color: #666;
-    margin-bottom: 6px;
-    text-align: center;
+    color: #d2ebf7c2;
+    margin-bottom: 9px;
+    margin-right: 850px;
+    font-size: xx-large;
+    
+
 }
 
-h1 {
-    font-size: 2rem;
+h4 {
     font-weight: 700;
-    color: #222;
-    text-align: center;
-}
+    color: #fbf5f5;
+    text-align: start;
+     margin-left: 160px;
+} */
 
 /* Fade-in animation */
 @keyframes fadeIn {
